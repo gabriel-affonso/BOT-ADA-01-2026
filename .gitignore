@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.env/
+.venv/
+env/
+
+# Environment variables / secrets
+.env
+*.env
+config.json
+secrets.json
+credentials.json
+api_keys.json
+*.key
+*.pem
+
+# Logs
+*.log
+logs/
+terminal_logs/
+
+# Large data / generated files
+data/
+datasets/
+raw_data/
+cache/
+tmp/
+temp/
+
+# Models / outputs
+models/
+model/
+checkpoints/
+*.h5
+*.keras
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.onnx
+
+# OS files
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

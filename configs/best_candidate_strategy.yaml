@@ -1,0 +1,21 @@
+symbol: "ADAUSDC"
+execution_timeframe: "none"
+context_timeframes: []
+label: "none"
+model_type: "none"
+feature_file: "none"
+regime_filter: []
+thresholds: {}
+fee: 0.001
+slippage: 0.0002
+entry_rule: "No live entry rule selected"
+exit_rule: "No live exit rule selected"
+tp: null
+sl: null
+max_holding_time: null
+calibration: "none"
+notes: "No candidate is promoted. Existing 1m XGBoost baseline has negative net expectancy and fails execution-aware conservative backtest. New multiframe/regime/calibration scripts are implemented, but full walk-forward selection across all combinations remains to be run before any candidate can be considered."
+validation_metrics:
+  baseline_execution_conservative_net_expectancy: -0.001525
+  baseline_execution_conservative_profit_factor: 0.2749
+  baseline_execution_conservative_trades: 6659

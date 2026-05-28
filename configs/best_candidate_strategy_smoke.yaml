@@ -1,0 +1,18 @@
+symbol: "ADAUSDC"
+execution_timeframe: "15m"
+context_timeframes: []
+label: "tp080_sl040_h90"
+model_type: "none"
+feature_file: "data/labels/adausdc_15m_labeled.parquet"
+regime_filter: []
+thresholds: {}
+fee: 0.001
+slippage: 0.0002
+entry_rule: "next candle open after signal"
+exit_rule: "TP/SL/time stop, conservative same-candle SL first in final backtest"
+tp: 0.008
+sl: 0.004
+max_holding_time: 15
+calibration: "none"
+notes: "No candidate passed the core statistical/economic filter in available calibration runs."
+validation_metrics: {}

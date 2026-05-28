@@ -1,0 +1,83 @@
+{
+  "phase": "diagnostic_meta_labeling_edge_research",
+  "setups": [
+    {
+      "name": "relative_momentum_btc_stable",
+      "description": "Long only when BTC is stable and the asset shows positive relative strength.",
+      "economic_rationale": "If BTC is not forcing broad beta moves, relative strength plus volume can indicate asset-specific demand.",
+      "entry_conditions": [
+        "btc_stable_flag == 1",
+        "market_risk_off_flag == 0",
+        "reversal_risk_flag == 0",
+        "rel_return_vs_btc_5 > 0",
+        "volume_zscore_20 > 0",
+        "volatility_zscore_20 < 2.0",
+        "liquidity_regime >= 1"
+      ],
+      "required_columns": ["btc_stable_flag", "market_risk_off_flag", "reversal_risk_flag", "rel_return_vs_btc_5", "volume_zscore_20", "volatility_zscore_20", "liquidity_regime"],
+      "allowed_symbols": ["XRPUSDC", "ADAUSDC", "SOLUSDC", "DOGEUSDC"],
+      "allowed_timeframes": ["15m", "31m", "43m", "61m"],
+      "target": "auto",
+      "costs": {"roundtrip_fee": 0.001, "slippage": 0.0002},
+      "expected_risks": ["relative strength can be beta noise", "few events in stable BTC regimes", "slippage can erase small edge"]
+    },
+    {
+      "name": "risk_on_continuation",
+      "description": "Long continuation during broad risk-on with positive local momentum.",
+      "economic_rationale": "Altcoin continuation is more plausible when BTC, ETH and breadth confirm the same direction.",
+      "entry_conditions": [
+        "market_risk_on_flag == 1",
+        "market_risk_off_flag == 0",
+        "btc_adverse_jump_flag == 0",
+        "cumulative_return_5 > 0",
+        "rel_return_vs_btc_5 > -0.001",
+        "market_positive_ratio_5 > 0.60",
+        "liquidity_regime >= 1"
+      ],
+      "required_columns": ["market_risk_on_flag", "market_risk_off_flag", "btc_adverse_jump_flag", "cumulative_return_5", "rel_return_vs_btc_5", "market_positive_ratio_5", "liquidity_regime"],
+      "allowed_symbols": ["XRPUSDC", "ADAUSDC", "SOLUSDC", "DOGEUSDC"],
+      "allowed_timeframes": ["15m", "31m", "43m", "61m"],
+      "target": "auto",
+      "costs": {"roundtrip_fee": 0.001, "slippage": 0.0002},
+      "expected_risks": ["crowded continuation can reverse quickly", "risk-on filters may mostly reduce trades", "performance can cluster in bull periods"]
+    },
+    {
+      "name": "post_jump_reversal_risk_avoid_long",
+      "description": "Event where a positive asset jump with extreme volume/volatility may be a long entry to avoid unless meta-model confirms.",
+      "economic_rationale": "Post-jump exhaustion after extreme volume is often adverse for naive continuation entries.",
+      "entry_conditions": [
+        "positive_jump_flag == 1",
+        "reversal_risk_flag == 1",
+        "volume_zscore_20 > 1.5",
+        "volatility_zscore_20 > 1.0",
+        "btc_adverse_jump_flag == 0"
+      ],
+      "required_columns": ["positive_jump_flag", "reversal_risk_flag", "volume_zscore_20", "volatility_zscore_20", "btc_adverse_jump_flag"],
+      "allowed_symbols": ["XRPUSDC", "ADAUSDC", "SOLUSDC", "DOGEUSDC"],
+      "allowed_timeframes": ["15m", "31m", "43m", "61m"],
+      "target": "auto",
+      "costs": {"roundtrip_fee": 0.001, "slippage": 0.0002},
+      "expected_risks": ["events can be rare", "spot cannot short directly", "setup may be better as a veto than an entry"]
+    },
+    {
+      "name": "altcoin_catch_up",
+      "description": "Long lagging asset when BTC/ETH and market breadth are positive but local volatility remains controlled.",
+      "economic_rationale": "In broad risk-on, lagging liquid alts can catch up if volume starts improving without extreme volatility.",
+      "entry_conditions": [
+        "btc_cumulative_return_5 > 0",
+        "eth_cumulative_return_5 > 0",
+        "market_positive_ratio_5 > 0.60",
+        "rel_return_vs_btc_5 < 0",
+        "volume_zscore_20 > 0",
+        "volatility_zscore_20 < 1.5",
+        "market_risk_off_flag == 0"
+      ],
+      "required_columns": ["btc_cumulative_return_5", "eth_cumulative_return_5", "market_positive_ratio_5", "rel_return_vs_btc_5", "volume_zscore_20", "volatility_zscore_20", "market_risk_off_flag"],
+      "allowed_symbols": ["XRPUSDC", "ADAUSDC", "SOLUSDC", "DOGEUSDC"],
+      "allowed_timeframes": ["15m", "31m", "43m", "61m"],
+      "target": "auto",
+      "costs": {"roundtrip_fee": 0.001, "slippage": 0.0002},
+      "expected_risks": ["lag can indicate weakness rather than catch-up", "trade frequency may be low", "beta drawdowns during sudden BTC reversals"]
+    }
+  ]
+}

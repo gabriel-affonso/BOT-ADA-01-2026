@@ -1,0 +1,40 @@
+{
+  "labels_dir": "data/labels_intraday",
+  "output_dir": "data/models/cross_market_intraday_edge_research",
+  "reports_dir": "reports/cross_market_intraday_edge_research",
+  "dry_run": true,
+  "include_timeframe_region_scan": false,
+  "limit": null,
+  "roundtrip_fee": 0.001,
+  "slippage": 0.0002,
+  "train_days": 180,
+  "valid_days": 30,
+  "test_days": 30,
+  "step_days": 30,
+  "max_folds": 8,
+  "min_train_rows": 1500,
+  "min_valid_rows": 150,
+  "min_test_rows": 150,
+  "n_estimators": 500,
+  "threshold_min": 0.45,
+  "threshold_max": 0.9,
+  "threshold_step": 0.05,
+  "min_valid_trades": 20,
+  "n_jobs": -1,
+  "min_total_trades": 60,
+  "min_profit_factor": 1.1,
+  "min_slippage2_net": -0.02,
+  "max_threshold_std": 0.18,
+  "feature_set_files": {
+    "baseline_ohlcv": "data/feature_sets/feature_columns_baseline.txt",
+    "intraday_parlike": "data/feature_sets/feature_columns_intraday_parlike.txt",
+    "cross_market": "data/feature_sets/feature_columns_cross_market.txt",
+    "cross_market_regime": "data/feature_sets/feature_columns_cross_market_regime.txt"
+  },
+  "feature_set_counts": {
+    "baseline_ohlcv": 40,
+    "intraday_parlike": 70,
+    "cross_market": 116,
+    "cross_market_regime": 116
+  }
+}
